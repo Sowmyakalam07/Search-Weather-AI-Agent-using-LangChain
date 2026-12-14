@@ -1,103 +1,130 @@
-# Langchain Agent
+# 🤖 AI Research & Weather Agent
 
-A minimal LangChain-based agent project built for experimentation and learning. This repository demonstrates how to set up a Python environment, install dependencies, and run a simple agent-driven application using environment-based API keys.
+An AI-powered research and weather assistant built using **Streamlit, LangChain, and Google Gemini**. The application uses an AI agent to search the web for information and retrieve real-time weather details for any city.
 
-## Features
+## 🌐 Live Demo
 
-- Simple LangChain agent scaffold
-- Environment variable support via `.env`
-- Example app entrypoints: `app.py`, `main.py`
-- Notebook research work in `research/agent_demo.ipynb`
+**Try the application here:**  
+https://ai-research-weather-agent-zfpo.onrender.com/
 
-## Technology
+## ✨ Features
 
-- Python 3.11
+- **AI-Powered Responses:** Uses Google Gemini 2.5 Flash to understand and answer user questions.
+- **Web Search:** Integrates Tavily Search to retrieve relevant information from the internet.
+- **Real-Time Weather:** Uses the Weatherstack API to fetch current weather information for a given city.
+- **LangChain ReAct Agent:** Uses the Reasoning and Acting (ReAct) framework to decide which tools to execute based on the user's question.
+- **Multiple Tool Integration:** Combines web search and weather tools in a single AI agent.
+- **Interactive UI:** Provides a simple and user-friendly interface built with Streamlit.
+- **Error Handling:** Handles API errors and invalid user inputs.
+
+## 🛠️ Technologies Used
+
+- Python
+- Streamlit
 - LangChain
-- OpenAI API
-- dotenv for environment configuration
+- Google Gemini 2.5 Flash
+- Tavily Search API
+- Weatherstack API
+- Python-dotenv
+- Requests
 
-## Architecture
+## ⚙️ How It Works
 
-This repository is organized as a small Python agent project:
+1. The user enters a question in the Streamlit application.
+2. The LangChain ReAct agent processes the question.
+3. The Gemini model determines which tool is required.
+4. If web information is needed, the agent uses Tavily Search.
+5. If weather information is needed, the agent calls the custom Weatherstack API tool.
+6. The agent combines the tool results and generates a final response.
+7. The answer is displayed in the Streamlit interface.
 
-- `app.py` - Primary application script for launching the agent logic.
-- `main.py` - Secondary entrypoint, typically used for testing or demo execution.
-- `requirements.txt` - Python dependencies required to run the project.
-- `.env` - Local environment variables containing API keys.
-- `research/agent_demo.ipynb` - Jupyter notebook for experimentation and development notes.
+## 📂 Project Structure
 
-The application follows a simple architecture:
+```text
+ai-research-weather-agent/
+│
+├── app.py
+├── requirements.txt
+├── .env
+├── .gitignore
+└── README.md
+```
 
-1. Load configuration from `.env`.
-2. Initialize the agent and language model client.
-3. Execute the agent workflow through `app.py` or `main.py`.
+## 🔑 Environment Variables
 
-## Getting Started
+Create a `.env` file in the project directory and add your API keys:
 
-### Prerequisites
+```env
+GOOGLE_API_KEY=your_google_api_key
+TAVILY_API_KEY=your_tavily_api_key
+WEATHERSTACK_API_KEY=your_weatherstack_api_key
+```
 
-- Python 3.11
-- `conda` or any Python virtual environment manager
+**Note:** Never upload your `.env` file or expose your API keys on GitHub.
 
-### Installation
+## 🚀 Installation and Setup
+
+**1. Clone the repository**
 
 ```bash
-conda create -n langagent python=3.11 -y
-conda activate langagent
+git clone YOUR_GITHUB_REPOSITORY_URL
+```
+
+**2. Navigate to the project directory**
+
+```bash
+cd ai-research-weather-agent
+```
+
+**3. Create a virtual environment**
+
+```bash
+python -m venv venv
+```
+
+**4. Activate the virtual environment**
+
+Windows:
+
+```bash
+venv\Scripts\activate
+```
+
+**5. Install dependencies**
+
+```bash
 pip install -r requirements.txt
 ```
 
-### Configuration
-
-Create a `.env` file at the repository root and add your API keys:
-
-```dotenv
-OPENAI_API_KEY="your-openai-api-key"
-TAVILY_API_KEY="your-tavily-api-key"
-WEATHERSTACK_API_KEY="your-weatherstack-api-key"
-```
-
-> Do not commit your `.env` file or secret keys to source control.
-
-### Run the Project
-
-Use one of the Python entrypoints:
+**6. Run the Streamlit application**
 
 ```bash
-python app.py
+streamlit run app.py
 ```
 
-or
+The application will open in your browser.
 
-```bash
-python main.py
-```
+## 💡 Example Queries
 
-### Notebook Exploration
+Try asking the agent:
 
-Open the research notebook for additional agent demos and experiments:
+- Find the capital of India and its current weather.
+- Search for the latest developments in Artificial Intelligence.
+- Find information about Python and check the weather in Hyderabad.
+- What are the latest trends in Machine Learning?
 
-```bash
-jupyter notebook research/agent_demo.ipynb
-```
+## ☁️ Deployment
 
-## Project Structure
+The application is deployed using **Render**.
 
-```text
-.
-├── .env
-├── README.md
-├── app.py
-├── main.py
-├── requirements.txt
-└── research/
-    └── agent_demo.ipynb
-```
+Live application: https://ai-research-weather-agent-zfpo.onrender.com/
 
-## Contribution
+## 👩‍💻 Project Overview
 
-Contributions are welcome. If you'd like to improve this repo, open an issue or submit a pull request with enhancements, bug fixes, or documentation improvements.
+This project demonstrates the integration of Large Language Models (LLMs), AI agents, external APIs, and web search tools to build an intelligent assistant capable of handling multiple tasks.
 
-## License
+It explores how LangChain agents can dynamically select and use external tools to answer user queries.
 
-This project is provided under an open source-friendly license. Add a license file if you want to publish this repository publicly.
+---
+
+⭐ If you find this project interesting, feel free to explore the live application!
